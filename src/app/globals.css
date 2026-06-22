@@ -1,26 +1,130 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --brand-base: #FDFBF7;
+  --brand-neutral: #EFEAE2;
+  --brand-ink: #2B2420;
+  --brand-primary: #C2562D;
+  --brand-secondary: #5B6B4F;
+  --brand-tertiary: #D4A24C;
+  --brand-dark: #1F1A16;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-brand-base: var(--brand-base);
+  --color-brand-neutral: var(--brand-neutral);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-secondary: var(--brand-secondary);
+  --color-brand-tertiary: var(--brand-tertiary);
+  --color-brand-dark: var(--brand-dark);
+
+  --font-sans: var(--font-plus-jakarta), sans-serif;
+  --font-display: var(--font-outfit), sans-serif;
+
+  --shadow-premium: 0 20px 40px -10px rgba(43, 36, 32, 0.08), 0 10px 20px -5px rgba(43, 36, 32, 0.04);
+  --shadow-glass: 0 8px 32px 0 rgba(43, 36, 32, 0.05);
 }
 
+/* We disable dark mode overrides as we want a warm editorial theme */
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* Keeping light mode defaults to avoid dark mode overrides */
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--brand-base);
+  color: var(--brand-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Glassmorphism utilities */
+.glass {
+  background: rgba(253, 251, 247, 0.75); /* brand-base */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(43, 36, 32, 0.08);
+  box-shadow: var(--shadow-glass);
+}
+
+.bg-noise {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+.glass-card {
+  background: rgba(253, 251, 247, 0.8);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(239, 234, 226, 0.8); /* brand-neutral */
+  box-shadow: 0 4px 30px rgba(43, 36, 32, 0.03); /* brand-ink */
+}
+
+/* Base interactive utilities */
+.btn-primary {
+  @apply inline-flex items-center justify-center rounded-full bg-brand-primary px-6 py-3 text-brand-base transition-all duration-300 hover:scale-105 active:scale-95;
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center rounded-full bg-brand-neutral px-6 py-3 text-brand-ink transition-all duration-300 hover:bg-brand-ink hover:text-brand-base active:scale-95;
+}
+
+/* Premium color shade background for Services section */
+.bg-services-gradient {
+  background: linear-gradient(
+    180deg,
+    var(--brand-base) 0%,
+    rgba(239, 234, 226, 0.85) 45%,
+    rgba(194, 86, 45, 0.08) 80%,
+    rgba(91, 107, 79, 0.06) 100%
+  );
+}
+
+/* BorderRotate animation styles */
+@property --gradient-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes border-rotation {
+  0% {
+    --gradient-angle: 0deg;
+  }
+  100% {
+    --gradient-angle: 360deg;
+  }
+}
+
+.gradient-border-component {
+  position: relative;
+}
+
+.gradient-border-auto {
+  animation: border-rotation var(--animation-duration, 5s) linear infinite;
+}
+
+.gradient-border-hover {
+  animation: none;
+}
+.gradient-border-hover:hover {
+  animation: border-rotation var(--animation-duration, 5s) linear infinite;
+}
+
+.gradient-border-stop-hover {
+  animation: border-rotation var(--animation-duration, 5s) linear infinite;
+}
+.gradient-border-stop-hover:hover {
+  animation-play-state: paused;
 }
