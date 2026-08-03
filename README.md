@@ -27,25 +27,6 @@
 
 ---
 
-## 🏗️ System Architecture
-
-```mermaid
-graph TD
-    Client["User Browser"] --> NextServer["Next.js 16 App Router"]
-    
-    subgraph Frontend Engine
-        NextServer --> React19["React 19 Server/Client Components"]
-        React19 --> ThreeCanvas["Three.js WebGL Canvas (@react-three/fiber)"]
-        React19 --> GSAPController["GSAP Animation Engine (@gsap/react)"]
-        React19 --> TailwindStyles["Tailwind CSS v4 Styling Layer"]
-    end
-
-    ThreeCanvas --> WebGLRender["Interactive 3D Graphics Render"]
-    GSAPController --> ScrollTriggers["Text Splitting & Scroll Animations"]
-```
-
----
-
 ## 📂 Project Directory Structure
 
 ```
